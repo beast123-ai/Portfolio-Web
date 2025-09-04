@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — The Code Fix Brotherhood</title>
+  <style>
+    /* Minimal reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: 'Roboto Mono', monospace;
+      background:#000;color:#dfffd9;overflow-y:auto;-webkit-font-smoothing:antialiased;
+    }
+
+    /* Page container */
+    .wrap{max-width:1100px;margin:100px auto;padding:28px;position:relative;z-index:3}
+
+    /* Top nav (small) */
+    nav{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:rgba(0,0,0,0.45);backdrop-filter:blur(6px);border-bottom:1px solid rgba(140,255,140,0.06);z-index:6}
+    .logo{color:#9aff9a;font-weight:700;letter-spacing:1px}
+    nav ul{list-style:none;display:flex;gap:20px}
+    nav a{color:rgba(220,255,220,0.9);text-decoration:none;font-size:14px}
+    nav a:hover{color:#9aff9a}
+
+    header.hero{display:flex;gap:30px;align-items:center;margin-bottom:26px}
+    .hero .tag{font-size:13px;color:rgba(200,255,200,0.6);border-radius:8px;padding:8px 12px;border:1px solid rgba(140,255,140,0.06);display:inline-block}
+    .hero h1{font-size:32px;color:#b8ffb8;margin-bottom:8px}
+    .hero p{font-size:15px;color:rgba(200,255,200,0.75);max-width:760px;line-height:1.6}
+
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:28px;margin-top:18px}
+
+    .card{background:rgba(0,0,0,0.45);border-radius:12px;padding:18px;border:1px solid rgba(140,255,140,0.04)}
+    .card h3{font-size:18px;margin-bottom:8px;color:#bfffbf}
+    .card p{font-size:14px;color:rgba(200,255,200,0.75);line-height:1.5}
+
+    .list{margin-top:12px}
+    .list li{margin-bottom:10px;font-size:14px;color:rgba(210,255,210,0.9)}
+
+    aside.side{position:relative}
+    .stats{display:flex;gap:8px;flex-wrap:wrap}
+    .stat{background:rgba(0,0,0,0.35);padding:12px;border-radius:10px;border:1px solid rgba(120,255,120,0.04);min-width:120px;text-align:center}
+    .stat strong{display:block;font-size:20px;color:#dfffd9}
+    .stat span{font-size:12px;color:rgba(200,255,200,0.65)}
+
+    .cta{margin-top:18px;text-align:center}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;border:1px solid rgba(150,255,150,0.12);background:linear-gradient(90deg, rgba(40,70,40,0.85), rgba(20,30,20,0.6));color:#eaffea;font-weight:700;text-decoration:none}
+
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+    .feature{background:rgba(0,0,0,0.35);padding:14px;border-radius:10px;border:1px solid rgba(120,255,120,0.04)}
+    .feature h4{font-size:15px;margin-bottom:6px}
+    .feature p{font-size:13px;color:rgba(200,255,200,0.75)}
+
+    .rules{margin-top:18px}
+    .rules li{margin-bottom:8px;color:rgba(200,255,200,0.9)}
+
+    footer{margin-top:36px;padding-top:18px;border-top:1px dashed rgba(140,255,140,0.03);color:rgba(200,255,200,0.6);font-size:13px}
+
+    /* Matrix canvas faint */
+    #matrixCanvas{position:fixed;inset:0;z-index:0;opacity:0.16}
+
+    @media (max-width:940px){.grid{grid-template-columns:1fr}.features{grid-template-columns:1fr 1fr}}
+    @media (max-width:600px){.wrap{margin:80px 12px;padding:16px}.hero h1{font-size:24px}}
+  </style>
+</head>
+<body>
+  <canvas id="matrixCanvas"></canvas>
+
+  <nav>
+    <div class="logo">THE CODE FIX</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="#join">Join</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="wrap" role="main">
+    <header class="hero">
+      <div>
+        <div class="tag">Community • Freelance • Growth</div>
+        <h1>We are The Code Fix Brotherhood</h1>
+        <p>Built by coders, for coders. A place where hirers discover vetted talent and programmers—whether beginner or senior—learn, collaborate, and build meaningful projects together. We value skill, generosity, and the grind.</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section>
+        <div class="card">
+          <h3>Our mission</h3>
+          <p>To create a trusted ecosystem that connects hirers with skilled developers while nurturing a supportive brotherhood of programmers. We focus on transparent profiles, peer-led learning, collaborative projects, and fair opportunities.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3>Who we welcome</h3>
+          <ul class="list">
+            <li>Frontend, backend, devops, full-stack developers</li>
+            <li>Game devs, AI/ML enthusiasts, data engineers</li>
+            <li>Designers, editors, automation engineers</li>
+            <li>Beginners hungry to learn and experts who mentor</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3>Why join?</h3>
+          <ul class="list">
+            <li>Find work: curated hirers and short contract listings.</li>
+            <li>Grow fast: workshops, code reviews, and live pairing.</li>
+            <li>Build together: community projects, open-source sprints.</li>
+            <li>Trust: reputation, member endorsements, and clear rules.</li>
+          </ul>
+        </div>
+
+        <div class="card rules" style="margin-top:16px">
+          <h3>Community rules</h3>
+          <ul>
+            <li>Respect all members—no harassment or hate speech.</li>
+            <li>No spam or unsolicited promotion; keep offers in designated channels.</li>
+            <li>Share knowledge freely; mentor when you can.</li>
+            <li>Honesty matters—represent skills and work accurately.</li>
+          </ul>
+        </div>
+
+      </section>
+
+      <aside class="side">
+        <div class="card">
+          <h3>Quick stats</h3>
+          <div class="stats">
+            <div class="stat"><strong>1.2k+</strong><span>Members</span></div>
+            <div class="stat"><strong>320+</strong><span>Projects</span></div>
+            <div class="stat"><strong>180+</strong><span>Hirers</span></div>
+          </div>
+
+          <div class="cta">
+            <a class="btn" id="joinBtn" href="#join">Join the Brotherhood</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3>For hirers</h3>
+          <p>Post a concise brief, pick candidates, and collaborate with transparent milestones. Our community emphasizes skills and verified work.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3>For coders</h3>
+          <p>Showcase projects, get peer feedback, and join sprints. We reward mentorship and consistent, high-quality contributions.</p>
+        </div>
+
+      </aside>
+    </div>
+
+    <section id="join" style="margin-top:26px">
+      <div class="card">
+        <h3>How to join</h3>
+        <p>Click "Join the Brotherhood" and follow the simple flow. Provide your name, age, skills, and a short portfolio link (GitHub, personal site, or code samples). We keep verification light—focused on sample work and references.</p>
+        <div style="margin-top:12px">
+          <a class="btn" href="#contact">Start your application</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:18px">
+      <div class="card">
+        <h3>Contact</h3>
+        <p>Questions, partnership requests, or hiring briefs? Reach out at <strong>contact@thecodefix.dev</strong> or join our public Discord (link coming soon).</p>
+      </div>
+    </section>
+
+    <footer>
+      © The Code Fix Brotherhood — Built for builders. All rights reserved.
+    </footer>
+  </main>
+
+  <script>
+    // Slow, subtle matrix backdrop
+    const canvas = document.getElementById('matrixCanvas');
+    const ctx = canvas.getContext('2d');
+    let W,H;function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;initCols();}
+    window.addEventListener('resize',resize);
+    const letters='アァカサタナハマヤラワ0123456789@#$%&*+-<>[]{}|\\/';
+    let fontSize=18;let cols=[];
+    function initCols(){fontSize=Math.max(12,Math.floor(window.innerWidth/80));const count=Math.ceil(W/fontSize);cols=new Array(count).fill(0).map(()=>Math.floor(Math.random()*H));ctx.font=fontSize+'px monospace';}
+    function draw(){ctx.fillStyle='rgba(0,0,0,0.25)';ctx.fillRect(0,0,W,H);ctx.fillStyle='rgba(120,255,140,0.95)';for(let i=0;i<cols.length;i++){const x=i*fontSize;const ch=letters.charAt(Math.floor(Math.random()*letters.length));ctx.fillText(ch,x,cols[i]*fontSize);if(cols[i]*fontSize>H&&Math.random()>0.995)cols[i]=0;cols[i]+=0.24;}requestAnimationFrame(draw);}resize();draw();
+
+    // Join button quick scroll
+    document.getElementById('joinBtn').addEventListener('click', (e)=>{
+      e.preventDefault();document.querySelector('#join').scrollIntoView({behavior:'smooth'});
+    });
+  </script>
+</body>
+</html>

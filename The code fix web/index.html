@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Code Fix Brotherhood — Landing</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: 'Roboto Mono', monospace;
+      background:#000;color:#c8f3c8;overflow:hidden;
+    }
+    #matrixCanvas{position:fixed;inset:0;z-index:0}
+    nav{
+      position:fixed;top:0;left:0;right:0;height:64px;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:0 28px;z-index:4;
+      background:rgba(0,0,0,0.4);backdrop-filter:blur(6px);
+      border-bottom:1px solid rgba(150,255,150,0.08);
+    }
+    nav .logo{font-weight:700;font-size:18px;color:#9aff9a;letter-spacing:1px}
+    nav ul{list-style:none;display:flex;gap:24px}
+    nav li a{color:#dfffd9;text-decoration:none;font-size:14px;transition:color .3s}
+    nav li a:hover{color:#9aff9a}
+    .main{
+      position:relative;z-index:3;min-height:100vh;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;padding:100px 20px;
+    }
+    .main h1{font-size:36px;color:#b8ffb8;margin-bottom:16px;text-shadow:0 0 12px rgba(144,255,144,0.12)}
+    .main p{font-size:16px;color:rgba(200,255,200,0.7);max-width:600px;line-height:1.6}
+    .btn{
+      margin-top:28px;padding:12px 18px;border-radius:10px;
+      border:1px solid rgba(150,255,150,0.12);
+      background:linear-gradient(90deg, rgba(40,70,40,0.85), rgba(20,30,20,0.6));
+      color:#eaffea;cursor:pointer;font-weight:700;letter-spacing:0.6px;text-decoration:none;
+      display:inline-block;transition:transform .2s
+    }
+    .btn:hover{transform:translateY(-2px)}
+    footer{
+      position:fixed;bottom:12px;left:12px;font-size:11px;
+      color:rgba(200,255,200,0.3);z-index:4;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="matrixCanvas"></canvas>
+
+  <nav>
+    <div class="logo">THE CODE FIX</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="./about.html">About</a></li>
+      <li><a href="./join.html">Join Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="main" id="home">
+    <h1>The Code Fix Brotherhood</h1>
+    <p>We provide hirers a reliable place to find skilled developers, and coders a true brotherhood to grow, collaborate, and thrive together.</p>
+    <a href="#join" class="btn">Join the Brotherhood</a>
+  </div>
+
+  <footer>© The Code Fix Brotherhood — Building futures together.</footer>
+
+  <script>
+    const canvas = document.getElementById('matrixCanvas');
+    const ctx = canvas.getContext('2d');
+    let W,H;function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;initCols();}
+    window.addEventListener('resize',resize);
+    const letters='アァカサタナハマヤラワ0123456789@#$%&*+-<>';let fontSize=16;let cols=[];
+    function initCols(){fontSize=Math.max(12,Math.floor(window.innerWidth/120));const cCount=Math.ceil(W/fontSize);cols=new Array(cCount).fill(0).map(()=>Math.floor(Math.random()*H));ctx.font=fontSize+'px monospace';}
+    function draw(){ctx.fillStyle='rgba(0,0,0,0.18)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#74ff74';for(let i=0;i<cols.length;i++){const x=i*fontSize;const text=letters.charAt(Math.floor(Math.random()*letters.length));ctx.fillText(text,x,cols[i]*fontSize);if(cols[i]*fontSize>H&&Math.random()>0.98)cols[i]=0;cols[i]+=0.5;}requestAnimationFrame(draw);}resize();draw();
+  </script>
+</body>
+</html>
